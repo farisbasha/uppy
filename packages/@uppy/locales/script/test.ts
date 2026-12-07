@@ -312,6 +312,55 @@ function placeholders({ leadingLocale, followerLocales }: LocaleWithLeading) {
   }
 }
 
+// @uppy/core's Translator only picks a plural form when the caller passes
+// `smart_count`, and callers only pass it for keys that have plural forms in
+// `en_US`. Plural forms for any other key make `i18n()` throw, and a form that
+// the locale's `pluralize` returns but the value lacks renders as nothing.
+function plurals({ leadingLocale, followerLocales }: LocaleWithLeading) {
+  const errors = []
+
+  for (const [name, locale] of Object.entries(followerLocales)) {
+    const forms = new Set(
+      Array.from({ length: 200 }, (_, n) => String(locale.pluralize(n))),
+    )
+
+    for (const [key, value] of Object.entries(locale.strings)) {
+      const leadingValue = leadingLocale.strings[key]
+      // Excess keys are already reported by the `warnings` mode.
+      if (leadingValue == null || typeof value === 'string') continue
+
+      const where = `${styleText('cyan', name)} → ${styleText('yellow', key)}`
+
+      if (typeof leadingValue === 'string') {
+        errors.push(
+          [
+            `${where}: has plural forms, but ${styleText('cyan', leadingLocaleName)}`,
+            'has a single string, so no %{smart_count} is passed for it and',
+            'translating it throws. Use a single string.',
+          ].join(' '),
+        )
+        continue
+      }
+
+      const missing = [...forms].filter((form) => !(form in value))
+      if (missing.length) {
+        errors.push(
+          [
+            `${where}: missing plural form(s) ${styleText('red', missing.join(', '))}`,
+            'that pluralize() returns. They render as an empty string.',
+          ].join(' '),
+        )
+      }
+    }
+  }
+
+  if (errors.length) {
+    throw new Error(
+      `\n${errors.join('\n')}\n\n${errors.length} plural form problem(s).`,
+    )
+  }
+}
+
 async function test() {
   switch (mode) {
     case 'unused': {
@@ -339,6 +388,15 @@ async function test() {
     case 'placeholders': {
       const locales = await getLocales(localePackGlob, localeNameFromLocalePath)
       placeholders({
+        leadingLocale: locales[leadingLocaleName]!,
+        followerLocales: omit(locales, leadingLocaleName),
+      })
+      break
+    }
+
+    case 'plurals': {
+      const locales = await getLocales(localePackGlob, localeNameFromLocalePath)
+      plurals({
         leadingLocale: locales[leadingLocaleName]!,
         followerLocales: omit(locales, leadingLocaleName),
       })

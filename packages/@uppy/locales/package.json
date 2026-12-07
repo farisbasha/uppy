@@ -15,7 +15,7 @@
   "scripts": {
     "build": "yarn node script/build-en_US.ts && tsc --build tsconfig.build.json && yarn format",
     "format": "cd ../../ && yarn check packages/@uppy/locales/src/en_US.ts",
-    "test": "yarn node script/test.ts unused && yarn node script/test.ts placeholders && yarn node script/test.ts warnings",
+    "test": "yarn node script/test.ts unused && yarn node script/test.ts placeholders && yarn node script/test.ts plurals && yarn node script/test.ts warnings",
     "test:coverage-report": "yarn node script/test.ts warnings --verbose",
     "typecheck": "tsc --build"
   },

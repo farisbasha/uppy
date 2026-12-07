@@ -19,17 +19,9 @@ cs_CZ.strings = {
     '1': 'Nepodařilo se přidat %{smart_count} soubory kvůli vnitřní chybě',
     '2': 'Nepodařilo se přidat %{smart_count} souborů kvůli vnitřní chybě',
   },
-  addedNumFiles: {
-    '0': 'Přidán %{numFiles} soubor',
-    '1': 'Přidány %{numFiles} soubory',
-    '2': 'Přidáno %{numFiles} souborů',
-  },
+  addedNumFiles: 'Přidáno souborů: %{numFiles}',
   addingMoreFiles: 'Přidávání dalších souborů',
-  additionalRestrictionsFailed: {
-    '0': '%{count} další omezení nebylo splněno',
-    '1': '%{count} další omezení nebyla splněna',
-    '2': '%{count} další omezení nebyly splněny',
-  },
+  additionalRestrictionsFailed: 'Nesplněná další omezení: %{count}',
   addMore: 'Přidat další',
   addMoreFiles: 'Přidat další soubory',
   aggregateExceedsSize:
@@ -60,11 +52,7 @@ cs_CZ.strings = {
   companionUnauthorizeHint:
     'Chcete-li zrušit autorizaci k vašemu %{provider} účtu, přejděte prosím na %{url}',
   complete: 'Hotovo',
-  compressedX: {
-    '0': 'Uložen %{size} komprimovaný obrázek',
-    '1': 'Uloženy %{size} komprimované obrázky',
-    '2': 'Uloženo %{size} komprimovaných obrázků',
-  },
+  compressedX: 'Kompresí obrázků ušetřeno %{size}',
   compressingImages: 'Komprese obrázků...',
   connectedToInternet: 'Připojeno k internetu',
   copyLink: 'Zkopírovat odkaz',
@@ -76,11 +64,7 @@ cs_CZ.strings = {
   dashboardWindowTitle:
     'Okno pro nahrání souborů. (Stiskněte ESC pro zavření.)',
   dataUploadedOfTotal: '%{complete} z %{total}',
-  dataUploadedOfUnknown: {
-    '0': '%{complete} neznámý',
-    '1': '%{complete} neznámý',
-    '2': '%{complete} neznámých',
-  },
+  dataUploadedOfUnknown: '%{complete} z neznámé velikosti',
   discardMediaFile: 'Zahodit mediální soubor',
   discardRecordedFile: 'Zahodit nahraný soubor',
   done: 'Dokončeno',
@@ -129,11 +113,7 @@ cs_CZ.strings = {
   importFiles: 'Importovat soubory z:',
   importFrom: 'Importovat z %{name}',
   inferiorSize: 'Tento soubor je menší než povolená velikost %{size}',
-  loadedXFiles: {
-    '0': 'Načten %{numFiles} soubor',
-    '1': 'Načteny %{smart_count} soubory',
-    '2': 'Načteno %{smart_count} souborů',
-  },
+  loadedXFiles: 'Načteno souborů: %{numFiles}',
   loading: 'Nahrávání...',
   logIn: 'Přihlásit se',
   logOut: 'Odhlásit',
